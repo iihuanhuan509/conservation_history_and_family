@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>守恒的诗篇：能量守恒定律的历史与"守恒家族"互动地图</title>
+    <style>
+        /**
+         * ==============================================
+         * 守恒的诗篇 - 样式表
+         * ==============================================
+         * 模块：
+         * 1. 全局变量与重置
+         * 2. 深浅色自适应主题
+         * 3. 封面Hero区
+         * 4. 时间轴区域
+         * 5. 守恒家族卡片网格
+         * 6. 对称性与诺特定理互动区
+         * 7. 可视化练习区
+         * 8. 测验区
+         * 9. 总结与延伸
+         * 10. 响应式与无障碍
+         * ==============================================
+         */
+
+        /* ========== 1. 全局变量与重置 ========== */
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #151b3d;
+            --bg-card: #1e2749;
+            --text-primary: #e8eaf6;
+            --text-secondary: #b0b8d4;
+            --accent-primary: #4fc3f7;
+            --accent-secondary: #ffd54f;
+            --accent-tertiary: #81c784;
+            --border-color: #2d3659;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --transition: 0.3s ease;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-primary: #f5f7fa;
+                --bg-secondary: #ffffff;
+                --bg-card: #ffffff;
+                --text-primary: #1a1a2e;
+                --text-secondary: #4a4a68;
+                --accent-primary: #0288d1;
+                --accent-secondary: #f57c00;
+                --accent-tertiary: #388e3c;
+                --border-color: #e0e4e9;
+                --shadow: rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        /* ========== 2. 容器与通用组件 ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ========== 3. 封面Hero区 ========== */
+        .hero {
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(79, 195, 247, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(255, 213, 79, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform var(--transition), box-shadow var(--transition);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 4. 时间轴区域 ========== */
+        .timeline-section {
+            background: var(--bg-secondary);
+        }
+
+        .timeline-container {
+            position: relative;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 40px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .timeline-wrapper {
+            display: flex;
+            gap: 60px;
+            min-width: max-content;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0.5;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .timeline-node {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: 4px solid var(--bg-secondary);
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-node:hover,
+        .timeline-node:focus-visible {
+            transform: scale(1.5);
+            box-shadow: 0 0 20px var(--accent-primary);
+        }
+
+        .timeline-year {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin-bottom: 10px;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px var(--shadow);
+            border: 1px solid var(--border-color);
+            opacity: 0.7;
+            transition: opacity var(--transition), transform var(--transition);
+        }
+
+        .timeline-item:hover .timeline-card,
+        .timeline-item:focus-within .timeline-card {
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+
+        .timeline-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent-primary);
+        }
+
+        .timeline-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-card .contribution {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .timeline-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 90%;
+            width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border: 2px solid var(--accent-primary);
+        }
+
+        .timeline-modal.active {
+            display: block;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .modal-overlay.active {
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========== 5. 守恒家族卡片网格 ========== */
+        .conservation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .conservation-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+            perspective: 1000px;
+            height: 350px;
+            position: relative;
+        }
+
+        .conservation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px var(--shadow);
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .conservation-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .card-definition {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .card-symmetry {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--accent-tertiary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        .card-formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            color: var(--accent-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-example {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .card-misconception {
+            background: rgba(255, 87, 34, 0.1);
+            border-left: 3px solid var(--accent-secondary);
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .card-misconception strong {
+            color: var(--accent-secondary);
+        }
+
+        /* ========== 6. 对称性与诺特定理互动区 ========== */
+        .symmetry-section {
+            background: var(--bg-primary);
+        }
+
+        .symmetry-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .symmetry-button {
+            padding: 15px 30px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .symmetry-button:hover,
+        .symmetry-button:focus-visible {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: scale(1.05);
+        }
+
+        .symmetry-button.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(79, 195, 247, 0.5);
+        }
+
+        .symmetry-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            min-height: 400px;
+        }
+
+        .symmetry-canvas-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .symmetry-canvas {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+        }
+
+        .symmetry-explanation {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid var(--border-color);
+        }
+
+        .symmetry-explanation h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+        }
+
+        .symmetry-explanation p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .math-expression {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent-secondary);
+        }
+
+        /* ========== 7. 可视化练习区 ========== */
+        .exercise-section {
+            background: var(--bg-secondary);
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .exercise-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid var(--border-color);
+        }
+
+        .exercise-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+        }
+
+        .exercise-controls {
+            margin-bottom: 25px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--bg-primary);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            border: none;
+        }
+
+        .control-value {
+            display: inline-block;
+            margin-left: 10px;
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        .energy-bars {
+            margin: 25px 0;
+        }
+
+        .energy-bar {
+            margin-bottom: 15px;
+        }
+
+        .energy-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .energy-bar-bg {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-primary);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .energy-bar-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .energy-bar-fill.kinetic {
+            background: linear-gradient(90deg, #4fc3f7, #29b6f6);
+        }
+
+        .energy-bar-fill.potential {
+            background: linear-gradient(90deg, #ffd54f, #ffb300);
+        }
+
+        .energy-bar-fill.total {
+            background: linear-gradient(90deg, #81c784, #66bb6a);
+        }
+
+        .energy-bar-fill.loss {
+            background: linear-gradient(90deg, #ff7043, #f4511e);
+        }
+
+        .exercise-status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .exercise-status.success {
+            background: rgba(129, 199, 132, 0.2);
+            border: 1px solid var(--accent-tertiary);
+            color: var(--accent-tertiary);
+        }
+
+        .exercise-button {
+            padding: 12px 24px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .exercise-button:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* ========== 8. 测验区 ========== */
+        .quiz-section {
+            background: var(--bg-primary);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 2px solid var(--border-color);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-align: left;
+            width: 100%;
+        }
+
+        .quiz-option:hover,
+        .quiz-option:focus-visible {
+            border-color: var(--accent-primary);
+            background: var(--bg-primary);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--accent-primary);
+            background: rgba(79, 195, 247, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--accent-tertiary);
+            background: rgba(129, 199, 132, 0.2);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ff5252;
+            background: rgba(255, 82, 82, 0.1);
+        }
+
+        .quiz-input {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+
+        .quiz-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .quiz-feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-feedback.correct {
+            background: rgba(129, 199, 132, 0.2);
+            border-color: var(--accent-tertiary);
+        }
+
+        .quiz-feedback.incorrect {
+            background: rgba(255, 82, 82, 0.1);
+            border-color: #ff5252;
+        }
+
+        .quiz-submit {
+            padding: 15px 40px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 30px auto;
+            display: block;
+        }
+
+        .quiz-submit:hover {
+            background: var(--accent-secondary);
+        }
+
+        .quiz-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quiz-results {
+            display: none;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid var(--accent-primary);
+            margin-top: 30px;
+        }
+
+        .quiz-results.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .quiz-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 20px 0;
+        }
+
+        .quiz-retry {
+            padding: 15px 40px;
+            background: var(--accent-secondary);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* ========== 9. 总结与延伸 ========== */
+        .summary-section {
+            background: var(--bg-secondary);
+        }
+
+        .key-takeaways {
+            display: grid;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .takeaway-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid var(--accent-primary);
+            display: flex;
+            align-items: start;
+            gap: 20px;
+        }
+
+        .takeaway-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .takeaway-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .reading-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .reading-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid var(--border-color);
+            transition: all var(--transition);
+        }
+
+        .reading-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .reading-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--accent-primary);
+        }
+
+        .reading-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: 16px;
+        }
+
+        .download-button {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent-tertiary), var(--accent-primary));
+            color: white;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== 10. 响应式与无障碍 ========== */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 40px 0;
+                min-height: auto;
+            }
+
+            .timeline-item {
+                width: 240px;
+            }
+
+            .symmetry-display {
+                grid-template-columns: 1fr;
+            }
+
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exercise-card {
+                min-width: auto;
+            }
+
+            .conservation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .timeline-item {
+                width: 200px;
+            }
+
+            .symmetry-controls {
+                flex-direction: column;
+            }
+
+            .symmetry-button {
+                width: 100%;
+            }
+        }
+
+        /* 无障碍：屏幕阅读器专用 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* 焦点指示器增强 */
+        *:focus-visible {
+            outline: 3px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        /* ARIA live region */
+        .live-region {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- ARIA Live Region -->
+    <div class="live-region" aria-live="polite" aria-atomic="true" id="liveRegion"></div>
+
+    <!-- ========== 1. 封面Hero ========== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>守恒：自然界最深的承诺</h1>
+                <p class="hero-subtitle">从焦耳的量筒到诺特的方程，追溯能量守恒的诞生与扩展</p>
+                <button class="cta-button" onclick="scrollToSection('timeline')" aria-label="进入时间轴区域">
+                    开始探索之旅 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 2. 时间轴 ========== -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2>能量守恒的发展历程</h2>
+            <div class="timeline-container">
+                <div class="timeline-wrapper" id="timelineWrapper">
+                    <div class="timeline-line"></div>
+                    <!-- Timeline items will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="timeline-modal" id="timelineModal" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+        <button class="modal-close" onclick="closeModal()" aria-label="关闭弹窗">×</button>
+        <div id="modalContent"></div>
+    </div>
+
+    <!-- ========== 3. 守恒家族地图 ========== -->
+    <section id="conservation">
+        <div class="container">
+            <h2>守恒定律"家族地图"</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px; font-size: 1.1rem;">
+                点击卡片翻转，查看详细公式、实例与误区纠正
+            </p>
+            <div class="conservation-grid" id="conservationGrid">
+                <!-- Cards will be generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 4. 对称性与诺特定理 ========== -->
+    <section class="symmetry-section" id="symmetry">
+        <div class="container">
+            <h2>对称性与诺特定理</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px; font-size: 1.1rem;">
+                每个对称性对应一个守恒量——这是宇宙最深刻的联系
+            </p>
+            
+            <div class="symmetry-controls">
+                <button class="symmetry-button" data-symmetry="time" aria-label="时间平移对称性" onclick="showSymmetry('time')">
+                    <span>⏰</span> 时间平移
+                </button>
+                <button class="symmetry-button" data-symmetry="space" aria-label="空间平移对称性" onclick="showSymmetry('space')">
+                    <span>📍</span> 空间平移
+                </button>
+                <button class="symmetry-button" data-symmetry="rotation" aria-label="空间旋转对称性" onclick="showSymmetry('rotation')">
+                    <span>🔄</span> 空间旋转
+                </button>
+            </div>
+
+            <div class="symmetry-display">
+                <div class="symmetry-canvas-container">
+                    <h3 style="margin-bottom: 15px; text-align: center;">可视化演示</h3>
+                    <canvas class="symmetry-canvas" id="symmetryCanvas" width="600" height="300"></canvas>
+                </div>
+                <div class="symmetry-explanation" id="symmetryExplanation">
+                    <h3>选择一个对称性开始探索</h3>
+                    <p>点击上方按钮，了解对称性如何导致守恒定律。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 5. 可视化练习 ========== -->
+    <section class="exercise-section" id="exercises">
+        <div class="container">
+            <h2>能量守恒可视化练习</h2>
+            
+            <div class="exercise-grid">
+                <!-- Exercise A: Frictionless Incline -->
+                <div class="exercise-card">
+                    <h3>练习A：无摩擦斜面</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                        调节参数，观察动能与势能如何转换，总能量保持不变
+                    </p>
+                    
+                    <div class="exercise-controls">
+                        <div class="control-group">
+                            <label>
+                                质量 m (kg): <span class="control-value" id="massAValue">1.0</span>
+                            </label>
+                            <input type="range" id="massA" min="0.5" max="3" step="0.1" value="1" 
+                                   oninput="updateExerciseA()" aria-label="质量滑杆">
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                初始高度 h (m): <span class="control-value" id="heightAValue">2.0</span>
+                            </label>
+                            <input type="range" id="heightA" min="0" max="5" step="0.1" value="2" 
+                                   oninput="updateExerciseA()" aria-label="高度滑杆">
+                        </div>
+                    </div>
+
+                    <div class="energy-bars">
+                        <div class="energy-bar">
+                            <div class="energy-label">
+                                <span>动能 Eₖ</span>
+                                <span id="ekValueA">0 J</span>
+                            </div>
+                            <div class="energy-bar-bg">
+                                <div class="energy-bar-fill kinetic" id="ekBarA" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="energy-bar">
+                            <div class="energy-label">
+                                <span>势能 Uɡ</span>
+                                <span id="ugValueA">19.6 J</span>
+                            </div>
+                            <div class="energy-bar-bg">
+                                <div class="energy-bar-fill potential" id="ugBarA" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="energy-bar">
+                            <div class="energy-label">
+                                <span>总能量 E</span>
+                                <span id="etotalValueA">19.6 J</span>
+                            </div>
+                            <div class="energy-bar-bg">
+                                <div class="energy-bar-fill total" id="etotalBarA" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-status success" id="statusA">
+                        ✓ 能量守恒！误差 < 0.000001 J
+                    </div>
+                </div>
+
+                <!-- Exercise B: Friction -->
+                <div class="exercise-card">
+                    <h3>练习B：有摩擦水平滑行</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                        观察机械能如何转化为内能，但总能量依然守恒
+                    </p>
+                    
+                    <div class="exercise-controls">
+                        <div class="control-group">
+                            <label>
+                                质量 m (kg): <span class="control-value" id="massBValue">2.0</span>
+                            </label>
+                            <input type="range" id="massB" min="0.5" max="5" step="0.1" value="2" 
+                                   oninput="updateExerciseB()" aria-label="质量滑杆">
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                初速度 v₀ (m/s): <span class="control-value" id="v0BValue">5.0</span>
+                            </label>
+                            <input type="range" id="v0B" min="1" max="10" step="0.5" value="5" 
+                                   oninput="updateExerciseB()" aria-label="初速度滑杆">
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                摩擦系数 μ: <span class="control-value" id="muBValue">0.15</span>
+                            </label>
+                            <input type="range" id="muB" min="0.05" max="0.5" step="0.05" value="0.15" 
+                                   oninput="updateExerciseB()" aria-label="摩擦系数滑杆">
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                滑行距离 s (m): <span class="control-value" id="sBValue">3.0</span>
+                            </label>
+                            <input type="range" id="sB" min="0.5" max="10" step="0.5" value="3" 
+                                   oninput="updateExerciseB()" aria-label="滑行距离滑杆">
+                        </div>
+                    </div>
+
+                    <div class="energy-bars">
+                        <div class="energy-bar">
+                            <div class="energy-label">
+                                <span>初始动能</span>
+                                <span id="ekInitialB">25 J</span>
+                            </div>
+                            <div class="energy-bar-bg">
+                                <div class="energy-bar-fill kinetic" id="ekInitialBarB" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="energy-bar">
+                            <div class="energy-label">
+                                <span>能量损失（转内能）</span>
+                                <span id="lossB">8.8 J</span>
+                            </div>
+                            <div class="energy-bar-bg">
+                                <div class="energy-bar-fill loss" id="lossBarB" style="width: 35.2%"></div>
+                            </div>
+                        </div>
+                        <div class="energy-bar">
+                            <div class="energy-label">
+                                <span>总能量（恒定）</span>
+                                <span id="etotalB">25 J</span>
+                            </div>
+                            <div class="energy-bar-bg">
+                                <div class="energy-bar-fill total" id="etotalBarB" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-status success" id="statusB">
+                        ✓ 总能量守恒！机械能 → 内能
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 6. 测验 ========== -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <h2>形成性测验</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px; font-size: 1.1rem;">
+                检验你对能量守恒与守恒定律的理解
+            </p>
+            
+            <div class="quiz-container" id="quizContainer">
+                <!-- Quiz questions will be generated by JS -->
+            </div>
+
+            <button class="quiz-submit" id="quizSubmit" onclick="submitQuiz()" aria-label="提交测验答案">
+                提交答案
+            </button>
+
+            <div class="quiz-results" id="quizResults" role="alert" aria-live="assertive">
+                <h3>测验完成！</h3>
+                <div class="quiz-score" id="quizScore">0/5</div>
+                <p id="quizFeedback"></p>
+                <button class="quiz-retry" onclick="retryQuiz()" aria-label="重新测验">重新测验</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 7. 总结与延伸 ========== -->
+    <section class="summary-section" id="summary">
+        <div class="container">
+            <h2>核心要点与延伸阅读</h2>
+            
+            <div class="key-takeaways">
+                <div class="takeaway-item">
+                    <div class="takeaway-number">1</div>
+                    <div class="takeaway-text">
+                        <strong>守恒是"宇宙的共同语言"</strong><br>
+                        从能量、动量到电荷，守恒定律贯穿物理学的各个领域，是自然界最基本的约束。
+                    </div>
+                </div>
+                <div class="takeaway-item">
+                    <div class="takeaway-number">2</div>
+                    <div class="takeaway-text">
+                        <strong>能量守恒的确立历经思想、实验与理论统一</strong><br>
+                        从伽利略的直觉到焦耳的实验，再到亥姆霍兹的系统化，这是科学方法的典范案例。
+                    </div>
+                </div>
+                <div class="takeaway-item">
+                    <div class="takeaway-number">3</div>
+                    <div class="takeaway-text">
+                        <strong>对称性提供了守恒的更深基础</strong><br>
+                        诺特定理揭示：每个守恒量背后都有一个对称性。这是20世纪物理学最深刻的洞察之一。
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 60px; margin-bottom: 30px; text-align: center; font-size: 2rem;">延伸阅读</h3>
+            <div class="reading-cards">
+                <div class="reading-card">
+                    <h4>📚 热力学第一定律</h4>
+                    <p>深入理解能量守恒在热力学中的表述，探索内能、热量与功的关系。</p>
+                </div>
+                <div class="reading-card">
+                    <h4>⚡ 相对论能量质量等价</h4>
+                    <p>E=mc² 如何扩展了能量的概念，质量本身也是能量的一种形式。</p>
+                </div>
+                <div class="reading-card">
+                    <h4>🔬 量子场论中的守恒量</h4>
+                    <p>规范对称性与守恒荷，了解粒子物理学中守恒定律的现代表述。</p>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h3>保存这份学习资料</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                    将本页面下载为完整的HTML文件，随时离线复习
+                </p>
+                <button class="download-button" onclick="downloadPage()" aria-label="下载页面">
+                    📥 下载本页为 HTML
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * ==============================================
+         * 守恒的诗篇 - 交互脚本
+         * ==============================================
+         * 模块：
+         * 1. 数据定义（时间轴、守恒卡片、测验）
+         * 2. 初始化函数
+         * 3. 时间轴交互
+         * 4. 守恒家族卡片
+         * 5. 对称性演示与Canvas动画
+         * 6. 可视化练习（物理计算）
+         * 7. 测验逻辑与评分
+         * 8. 工具函数（滚动、下载、无障碍）
+         * ==============================================
+         */
+
+        // ========== 1. 数据定义 ==========
+        
+        const timelineData = [
+            {
+                year: '17世纪',
+                name: '伽利略',
+                contribution: '提出动能与势能互换的早期思想，反对"持续施力才有运动"的亚里士多德观点。',
+                method: '通过斜面实验观察到物体在无摩擦情况下的运动规律。',
+                significance: '为后来的能量守恒概念奠定了运动学基础，开启了科学实验方法。'
+            },
+            {
+                year: '1687',
+                name: '牛顿',
+                contribution: '出版《自然哲学的数学原理》，建立经典力学框架。',
+                method: '通过数学化的三大定律和万有引力定律，使能量概念可计算化。',
+                significance: '提供了描述机械能的完整数学工具，虽未明确提出能量守恒，但为其奠定了理论基础。'
+            },
+            {
+                year: '1840s',
+                name: '焦耳',
+                contribution: '通过精密的"水搅拌实验"，证明机械功与热量的等价性。',
+                method: '用下落重物带动水中桨叶旋转，精确测量水温升高与机械功的关系。',
+                significance: '首次用实验证明"能量统一"，打破热质说，确立能量可以在不同形式间转换。'
+            },
+            {
+                year: '1847',
+                name: '亥姆霍兹',
+                contribution: '发表《论力的守恒》，系统阐述能量守恒定律。',
+                method: '综合力学、热学、电学等领域的实验结果，提出统一的理论框架。',
+                significance: '标志着能量守恒定律的正式确立，成为物理学的基本定律之一。'
+            },
+            {
+                year: '19世纪后期',
+                name: '迈耶、汤姆孙等',
+                contribution: '完善热力学第一定律，巩固能量守恒的地位。',
+                method: '通过热力学循环、能量转换效率等研究，深化对能量守恒的理解。',
+                significance: '将能量守恒扩展到热力学领域，成为热力学第一定律的核心内容。'
+            },
+            {
+                year: '1905',
+                name: '爱因斯坦',
+                contribution: '提出质能方程 E=mc²，揭示质量与能量的等价性。',
+                method: '通过狭义相对论推导，证明质量本身是能量的一种形式。',
+                significance: '扩展了"能量账本"，将质量纳入能量守恒体系，为核能时代奠定理论基础。'
+            },
+            {
+                year: '1918',
+                name: '艾米·诺特',
+                contribution: '发表诺特定理：每个连续对称性对应一个守恒量。',
+                method: '通过变分法和群论，证明了对称性与守恒律的数学联系。',
+                significance: '揭示了守恒定律的深层原因：时间对称→能量守恒，空间对称→动量守恒，旋转对称→角动量守恒。这是20世纪物理学最深刻的洞察之一。'
+            }
+        ];
+
+        const conservationCards = [
+            {
+                title: '能量守恒',
+                icon: '⚡',
+                definition: '在封闭系统中，能量的总量保持不变，只能在不同形式间转换。',
+                formula: 'ΔE_total = 0',
+                example: '例：理想过山车从高处滑下，势能转化为动能，总机械能不变。',
+                scope: '适用于封闭系统（无外界能量交换）',
+                misconception: '误区："有摩擦就不守恒"。纠正：机械能减少，但转化为内能（热），总能量依然守恒。',
+                symmetry: '时间平移对称性'
+            },
+            {
+                title: '动量守恒',
+                icon: '➡️',
+                definition: '在不受外力或外力之和为零的系统中，系统总动量保持不变。',
+                formula: '∑p⃗_前 = ∑p⃗_后',
+                example: '例：枪射击时后坐、火箭喷气反冲、台球碰撞。',
+                scope: '适用于封闭系统或特定方向上外力为零',
+                misconception: '误区："碰撞后速度变了，动量不守恒"。纠正：单个物体动量变化，但系统总动量守恒（矢量和）。',
+                symmetry: '空间平移对称性'
+            },
+            {
+                title: '角动量守恒',
+                icon: '🔄',
+                definition: '在不受外力矩或外力矩之和为零的系统中，系统总角动量保持不变。',
+                formula: '∑L⃗_前 = ∑L⃗_后',
+                example: '例：花样滑冰运动员收臂时旋转加速，芭蕾舞演员的旋转，行星公转。',
+                scope: '适用于无外力矩系统',
+                misconception: '误区："转速变了，角动量就变了"。纠正：L=Iω，收臂时转动惯量I减小，角速度ω增大，但L保持不变。',
+                symmetry: '空间旋转对称性'
+            },
+            {
+                title: '电荷守恒',
+                icon: '⚛️',
+                definition: '电荷既不能被创造，也不能被消灭，只能从一个物体转移到另一个物体。',
+                formula: '∑Q_total = 常数',
+                example: '例：摩擦起电时，一个物体失去电子带正电，另一个得到电子带负电，总电荷为零。',
+                scope: '适用于所有电磁过程',
+                misconception: '误区："电池能产生电荷"。纠正：电池只是通过化学反应分离电荷，总电荷不变。',
+                symmetry: '规范对称性（U(1)对称）'
+            },
+            {
+                title: '质量守恒',
+                icon: '⚖️',
+                definition: '在化学反应中，反应前后物质的总质量保持不变（宏观近似）。',
+                formula: '∑m_反应物 = ∑m_生成物',
+                example: '例：密闭容器中燃烧蜡烛，生成物（CO₂、H₂O等）总质量等于反应物（蜡烛、O₂）总质量。',
+                scope: '适用于宏观化学反应（忽略质能转换）',
+                misconception: '误区："质量守恒是绝对的"。纠正：在相对论框架下，质量与能量等价（E=mc²），高能反应中质量可转化为能量。',
+                symmetry: '（经典近似，相对论下与能量守恒统一）'
+            },
+            {
+                title: '信息守恒（前沿）',
+                icon: '💾',
+                definition: '量子力学认为信息不能被消灭，但在黑洞物理中存在争议。',
+                formula: '（量子态演化的幺正性）',
+                example: '例：量子计算中，信息以量子态形式保存，可逆演化。',
+                scope: '量子理论框架，引力与量子交汇处的前沿问题',
+                misconception: '争议：黑洞蒸发是否销毁信息？霍金辐射与信息悖论仍是未解之谜。',
+                symmetry: '（与时间演化的幺正性相关）'
+            }
+        ];
+
+        const quizData = [
+            {
+                type: 'single',
+                question: '焦耳的"水搅拌实验"最重要的贡献是证明了什么？',
+                options: [
+                    '水的比热容',
+                    '机械功与热量的等价性',
+                    '能量可以凭空产生',
+                    '摩擦力的计算公式'
+                ],
+                answer: 1,
+                explanation: '焦耳通过精密实验证明了机械功和热量是能量的不同形式，可以相互转换，且有固定的转换比例（热功当量）。这打破了热质说，为能量守恒定律奠定了实验基础。',
+                reference: '时间轴 → 焦耳 (1840s)'
+            },
+            {
+                type: 'single',
+                question: '根据诺特定理，动量守恒对应哪个对称性？',
+                options: [
+                    '时间平移对称性',
+                    '空间平移对称性',
+                    '空间旋转对称性',
+                    '规范对称性'
+                ],
+                answer: 1,
+                explanation: '诺特定理指出：空间平移对称性（物理定律在空间中任何位置都相同）导致动量守恒。类似地，时间平移对称性导致能量守恒，空间旋转对称性导致角动量守恒。',
+                reference: '对称性与诺特定理区域'
+            },
+            {
+                type: 'judge',
+                question: '判断：有摩擦时，能量不守恒。',
+                answer: false,
+                explanation: '错误！有摩擦时，机械能会减少（转化为内能/热能），但总能量依然守恒。能量守恒是宇宙普适的定律，只是能量形式发生了转换。关键是要考虑整个封闭系统的所有能量形式。',
+                reference: '守恒家族地图 → 能量守恒卡片 → 误区纠正'
+            },
+            {
+                type: 'single',
+                question: '以下哪个现象体现了角动量守恒？',
+                options: [
+                    '自由落体加速下落',
+                    '花样滑冰运动员收臂后旋转加速',
+                    '汽车刹车减速',
+                    '弹簧振子往复运动'
+                ],
+                answer: 1,
+                explanation: '花样滑冰运动员收臂时，转动惯量I减小，为保持角动量L=Iω不变，角速度ω必须增大，因此旋转加速。这是角动量守恒的经典例子。',
+                reference: '守恒家族地图 → 角动量守恒卡片'
+            },
+            {
+                type: 'multiple',
+                question: '爱因斯坦的质能方程 E=mc² 对"能量账本"的启示包括：（多选）',
+                options: [
+                    '质量本身是能量的一种形式',
+                    '能量可以转化为质量，质量可以转化为能量',
+                    '在高能物理过程中需要考虑质能转换',
+                    '质量守恒与能量守恒在相对论下统一'
+                ],
+                answer: [0, 1, 2, 3],
+                explanation: '以上全部正确！E=mc² 揭示了质量与能量的深刻联系：质量是"凝固的能量"，在核反应、粒子对撞等高能过程中，质量可以转化为能量（如核裂变），能量也可以转化为质量（如粒子对产生）。这扩展了经典的能量守恒概念，将质量纳入能量账本。',
+                reference: '时间轴 → 爱因斯坦 (1905)'
+            }
+        ];
+
+        // ========== 2. 初始化函数 ==========
+        
+        function init() {
+            console.log('=== 守恒的诗篇 - 系统初始化 ===');
+            console.log('时间轴数据加载:', timelineData.length, '个里程碑');
+            console.log('守恒家族卡片:', conservationCards.length, '张');
+            console.log('测验题目:', quizData.length, '题');
+            console.log('默认物理参数: g = 9.8 m/s²');
+            
+            renderTimeline();
+            renderConservationCards();
+            renderQuiz();
+            updateExerciseA();
+            updateExerciseB();
+            
+            console.log('初始化完成！');
+        }
+
+        // ========== 3. 时间轴交互 ==========
+        
+        function renderTimeline() {
+            const wrapper = document.getElementById('timelineWrapper');
+            const line = wrapper.querySelector('.timeline-line');
+            
+            timelineData.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'timeline-item';
+                itemDiv.innerHTML = `
+                    <div class="timeline-year">${item.year}</div>
+                    <button class="timeline-node" 
+                            onclick="openModal(${index})"
+                            aria-label="查看${item.name}的贡献详情"
+                            tabindex="0"></button>
+                    <div class="timeline-card">
+                        <h3>${item.name}</h3>
+                        <p class="contribution">${item.contribution}</p>
+                    </div>
+                `;
+                wrapper.appendChild(itemDiv);
+            });
+        }
+
+        function openModal(index) {
+            const item = timelineData[index];
+            const modal = document.getElementById('timelineModal');
+            const overlay = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <h2 id="modalTitle">${item.name} (${item.year})</h2>
+                <div style="margin-top: 20px;">
+                    <h3 style="color: var(--accent-primary); margin-bottom: 10px;">🔬 贡献</h3>
+                    <p style="margin-bottom: 20px;">${item.contribution}</p>
+                    
+                    <h3 style="color: var(--accent-primary); margin-bottom: 10px;">🧪 方法</h3>
+                    <p style="margin-bottom: 20px;">${item.method}</p>
+                    
+                    <h3 style="color: var(--accent-primary); margin-bottom: 10px;">💡 意义</h3>
+                    <p>${item.significance}</p>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            overlay.classList.add('active');
+            modal.focus();
+            
+            announceToScreenReader(`已打开${item.name}的详细信息`);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('timelineModal');
+            const overlay = document.getElementById('modalOverlay');
+            modal.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // Keyboard support for modal
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('timelineModal');
+            if (modal.classList.contains('active') && e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ========== 4. 守恒家族卡片 ==========
+        
+        function renderConservationCards() {
+            const grid = document.getElementById('conservationGrid');
+            
+            conservationCards.forEach((card, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'conservation-card';
+                cardDiv.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-header">
+                                <div class="card-icon">${card.icon}</div>
+                                <div class="card-title">${card.title}</div>
+                            </div>
+                            <p class="card-definition">${card.definition}</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: auto;">
+                                点击查看详情 →
+                            </p>
+                            ${card.symmetry ? `<span class="card-symmetry">🔗 ${card.symmetry}</span>` : ''}
+                        </div>
+                        <div class="card-back">
+                            <h4 style="margin-bottom: 15px; color: var(--accent-primary);">${card.title}</h4>
+                            <div class="card-formula">${card.formula}</div>
+                            <p class="card-example"><strong>实例：</strong>${card.example}</p>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">
+                                <strong>适用：</strong>${card.scope}
+                            </p>
+                            <div class="card-misconception">
+                                <strong>⚠️ ${card.misconception}</strong>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                cardDiv.addEventListener('click', () => {
+                    cardDiv.classList.toggle('flipped');
+                    const isFlipped = cardDiv.classList.contains('flipped');
+                    announceToScreenReader(isFlipped ? `已翻转${card.title}卡片，显示详细信息` : `已翻转回${card.title}卡片正面`);
+                });
+                
+                cardDiv.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        cardDiv.click();
+                    }
+                });
+                
+                cardDiv.setAttribute('tabindex', '0');
+                cardDiv.setAttribute('role', 'button');
+                cardDiv.setAttribute('aria-label', `${card.title}卡片，点击翻转查看详情`);
+                
+                grid.appendChild(cardDiv);
+            });
+        }
+
+        // ========== 5. 对称性演示与Canvas动画 ==========
+        
+        let currentSymmetry = null;
+        let animationId = null;
+
+        function showSymmetry(type) {
+            currentSymmetry = type;
+            
+            // Update button states
+            document.querySelectorAll('.symmetry-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-symmetry="${type}"]`).classList.add('active');
+            
+            // Cancel previous animation
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+            
+            const explanationDiv = document.getElementById('symmetryExplanation');
+            
+            const symmetryData = {
+                time: {
+                    title: '时间平移不变性 → 能量守恒',
+                    description: '如果物理定律在时间上保持不变（今天的定律和明天的定律相同），那么系统的总能量必然守恒。',
+                    detail: '无论何时测量一个封闭系统，其总能量保持恒定。时间"平移"（向前或向后移动）不改变能量的总值。',
+                    math: '∂L/∂t = 0  →  dE/dt = 0  →  E = 常数'
+                },
+                space: {
+                    title: '空间平移不变性 → 动量守恒',
+                    description: '如果物理定律在空间上保持不变（在任何位置做实验结果都相同），那么系统的总动量必然守恒。',
+                    detail: '封闭系统在空间中"平移"不改变其总动量。两个碰撞的小球，无论在实验室哪个角落进行实验，动量守恒都成立。',
+                    math: '∂L/∂x = 0  →  dp/dt = 0  →  p = 常数'
+                },
+                rotation: {
+                    title: '空间旋转不变性 → 角动量守恒',
+                    description: '如果物理定律在旋转下保持不变（实验装置旋转任意角度，结果相同），那么系统的总角动量必然守恒。',
+                    detail: '系统绕轴旋转时，若无外力矩作用，角动量 L=Iω 保持不变。花样滑冰运动员收臂时，I减小，ω增大，L不变。',
+                    math: '∂L/∂θ = 0  →  dL/dt = 0  →  L = 常数'
+                }
+            };
+            
+            const data = symmetryData[type];
+            explanationDiv.innerHTML = `
+                <h3>${data.title}</h3>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 15px;">
+                    ${data.description}
+                </p>
+                <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 15px;">
+                    ${data.detail}
+                </p>
+                <div class="math-expression">
+                    ${data.math}
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 15px;">
+                    💡 诺特定理告诉我们：对称性与守恒量之间存在深刻的数学联系。
+                </p>
+            `;
+            
+            // Start animation
+            if (type === 'time') {
+                animateEnergyConservation();
+            } else if (type === 'space') {
+                animateMomentumConservation();
+            } else if (type === 'rotation') {
+                animateAngularMomentumConservation();
+            }
+            
+            announceToScreenReader(`已切换到${data.title}演示`);
+        }
+
+        function animateEnergyConservation() {
+            const canvas = document.getElementById('symmetryCanvas');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            let time = 0;
+            
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                
+                // Background
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg-primary');
+                ctx.fillRect(0, 0, width, height);
+                
+                // Draw energy bar (constant)
+                const totalEnergy = 100;
+                const barHeight = 40;
+                const barY = height / 2 - barHeight / 2;
+                
+                ctx.fillStyle = '#81c784';
+                ctx.fillRect(50, barY, 500, barHeight);
+                
+                ctx.strokeStyle = '#66bb6a';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(50, barY, 500, barHeight);
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 18px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('总能量 E = 常数', 300, barY + barHeight / 2 + 6);
+                
+                // Draw time label
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary');
+                ctx.font = '16px sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`时间 t = ${(time / 60).toFixed(1)}s`, 50, height - 30);
+                
+                // Draw kinetic/potential split (oscillating)
+                const split = 250 + 200 * Math.sin(time * 0.05);
+                
+                ctx.fillStyle = '#4fc3f7';
+                ctx.fillRect(50, barY - 80, split - 50, 30);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '14px sans-serif';
+                ctx.fillText('Eₖ', split / 2, barY - 60);
+                
+                ctx.fillStyle = '#ffd54f';
+                ctx.fillRect(split, barY - 80, 550 - split, 30);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText('Uɡ', (split + 550) / 2, barY - 60);
+                
+                time++;
+                animationId = requestAnimationFrame(draw);
+            }
+            
+            draw();
+        }
+
+        function animateMomentumConservation() {
+            const canvas = document.getElementById('symmetryCanvas');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            let ball1X = 100;
+            let ball2X = 500;
+            let ball1V = 3;
+            let ball2V = -2;
+            let collided = false;
+            
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg-primary');
+                ctx.fillRect(0, 0, width, height);
+                
+                // Update positions
+                ball1X += ball1V;
+                ball2X += ball2V;
+                
+                // Check collision
+                if (!collided && Math.abs(ball1X - ball2X) < 30) {
+                    collided = true;
+                    [ball1V, ball2V] = [ball2V, ball1V]; // Exchange velocities
+                }
+                
+                // Reset if out of bounds
+                if (ball1X < 0 || ball1X > width || ball2X < 0 || ball2X > width) {
+                    ball1X = 100;
+                    ball2X = 500;
+                    ball1V = 3;
+                    ball2V = -2;
+                    collided = false;
+                }
+                
+                // Draw balls
+                ctx.fillStyle = '#4fc3f7';
+                ctx.beginPath();
+                ctx.arc(ball1X, height / 2, 20, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = '#ffd54f';
+                ctx.beginPath();
+                ctx.arc(ball2X, height / 2, 20, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Draw momentum vectors
+                ctx.strokeStyle = '#4fc3f7';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(ball1X, height / 2);
+                ctx.lineTo(ball1X + ball1V * 15, height / 2);
+                ctx.stroke();
+                
+                ctx.strokeStyle = '#ffd54f';
+                ctx.beginPath();
+                ctx.moveTo(ball2X, height / 2);
+                ctx.lineTo(ball2X + ball2V * 15, height / 2);
+                ctx.stroke();
+                
+                // Draw total momentum
+                const totalP = ball1V * 1 + ball2V * 1;
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-primary');
+                ctx.font = 'bold 16px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`总动量 p = ${totalP.toFixed(1)} (恒定)`, width / 2, 50);
+                
+                animationId = requestAnimationFrame(draw);
+            }
+            
+            draw();
+        }
+
+        function animateAngularMomentumConservation() {
+            const canvas = document.getElementById('symmetryCanvas');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            let angle = 0;
+            let radius = 80;
+            let expanding = false;
+            
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg-primary');
+                ctx.fillRect(0, 0, width, height);
+                
+                const centerX = width / 2;
+                const centerY = height / 2;
+                
+                // Update radius (simulate arm extension/contraction)
+                if (expanding) {
+                    radius += 0.5;
+                    if (radius > 100) expanding = false;
+                } else {
+                    radius -= 0.5;
+                    if (radius < 40) expanding = true;
+                }
+                
+                // Angular velocity inversely proportional to I (I ∝ r²)
+                // L = I*ω = constant, so ω ∝ 1/r²
+                const omega = 5000 / (radius * radius);
+                angle += omega * 0.01;
+                
+                // Draw rotating figure
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle);
+                
+                // Body
+                ctx.fillStyle = '#4fc3f7';
+                ctx.beginPath();
+                ctx.arc(0, 0, 15, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Arms
+                ctx.strokeStyle = '#4fc3f7';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.moveTo(-radius, 0);
+                ctx.lineTo(radius, 0);
+                ctx.stroke();
+                
+                // Hands
+                ctx.fillStyle = '#ffd54f';
+                ctx.beginPath();
+                ctx.arc(-radius, 0, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(radius, 0, 10, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.restore();
+                
+                // Draw info
+                const I = radius * radius / 100; // Normalized
+                const w = omega / 10; // Normalized for display
+                const L = I * w;
+                
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-primary');
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`半径 r ≈ ${(radius / 80).toFixed(2)}`, 20, 30);
+                ctx.fillText(`角速度 ω ≈ ${w.toFixed(2)}`, 20, 55);
+                ctx.fillText(`角动量 L ≈ ${L.toFixed(2)} (恒定)`, 20, 80);
+                
+                animationId = requestAnimationFrame(draw);
+            }
+            
+            draw();
+        }
+
+        // ========== 6. 可视化练习 ==========
+        
+        const g = 9.8; // m/s²
+
+        function Ek(m, v) {
+            return 0.5 * m * v * v;
+        }
+
+        function Ug(m, g, h) {
+            return m * g * h;
+        }
+
+        function ElossFriction(mu, m, g, s) {
+            return mu * m * g * s;
+        }
+
+        function checkConservation(E0, Ek, Ug) {
+            return Math.abs(E0 - (Ek + Ug));
+        }
+
+        function updateExerciseA() {
+            const m = parseFloat(document.getElementById('massA').value);
+            const h = parseFloat(document.getElementById('heightA').value);
+            
+            document.getElementById('massAValue').textContent = m.toFixed(1);
+            document.getElementById('heightAValue').textContent = h.toFixed(1);
+            
+            // At top: all potential
+            const Ug_top = Ug(m, g, h);
+            const Ek_top = 0;
+            const E_total = Ug_top;
+            
+            // At bottom: all kinetic (in ideal case)
+            // But let's show current position (simulate at 50% height for variety)
+            const currentHeight = h * 0.5;
+            const Ug_current = Ug(m, g, currentHeight);
+            const Ek_current = E_total - Ug_current;
+            
+            // Display values
+            document.getElementById('ekValueA').textContent = Ek_current.toFixed(2) + ' J';
+            document.getElementById('ugValueA').textContent = Ug_current.toFixed(2) + ' J';
+            document.getElementById('etotalValueA').textContent = E_total.toFixed(2) + ' J';
+            
+            // Update bars
+            const maxE = E_total;
+            document.getElementById('ekBarA').style.width = (Ek_current / maxE * 100) + '%';
+            document.getElementById('ugBarA').style.width = (Ug_current / maxE * 100) + '%';
+            document.getElementById('etotalBarA').style.width = '100%';
+            
+            // Check conservation
+            const error = checkConservation(E_total, Ek_current, Ug_current);
+            const status = document.getElementById('statusA');
+            status.textContent = `✓ 能量守恒！误差 = ${error.toExponential(2)} J`;
+            
+            console.log('练习A更新:', { m, h, Ek: Ek_current, Ug: Ug_current, E_total, error });
+        }
+
+        function updateExerciseB() {
+            const m = parseFloat(document.getElementById('massB').value);
+            const v0 = parseFloat(document.getElementById('v0B').value);
+            const mu = parseFloat(document.getElementById('muB').value);
+            const s = parseFloat(document.getElementById('sB').value);
+            
+            document.getElementById('massBValue').textContent = m.toFixed(1);
+            document.getElementById('v0BValue').textContent = v0.toFixed(1);
+            document.getElementById('muBValue').textContent = mu.toFixed(2);
+            document.getElementById('sBValue').textContent = s.toFixed(1);
+            
+            const Ek_initial = Ek(m, v0);
+            const E_loss = ElossFriction(mu, m, g, s);
+            const E_total = Ek_initial;
+            
+            document.getElementById('ekInitialB').textContent = Ek_initial.toFixed(2) + ' J';
+            document.getElementById('lossB').textContent = E_loss.toFixed(2) + ' J';
+            document.getElementById('etotalB').textContent = E_total.toFixed(2) + ' J';
+            
+            document.getElementById('ekInitialBarB').style.width = '100%';
+            document.getElementById('lossBarB').style.width = (E_loss / E_total * 100) + '%';
+            document.getElementById('etotalBarB').style.width = '100%';
+            
+            const status = document.getElementById('statusB');
+            status.textContent = `✓ 总能量守恒！机械能损失 ${E_loss.toFixed(2)} J → 内能`;
+            
+            console.log('练习B更新:', { m, v0, mu, s, Ek_initial, E_loss, E_total });
+        }
+
+        // ========== 7. 测验逻辑 ==========
+        
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            
+            quizData.forEach((q, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'quiz-question';
+                qDiv.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                
+                if (q.type === 'single') {
+                    optionsHTML = q.options.map((opt, i) => `
+                        <button class="quiz-option" 
+                                data-question="${index}" 
+                                data-answer="${i}"
+                                onclick="selectOption(${index}, ${i}, 'single')"
+                                aria-label="选项 ${i + 1}: ${opt}">
+                            ${opt}
+                        </button>
+                    `).join('');
+                } else if (q.type === 'multiple') {
+                    optionsHTML = q.options.map((opt, i) => `
+                        <button class="quiz-option" 
+                                data-question="${index}" 
+                                data-answer="${i}"
+                                onclick="selectOption(${index}, ${i}, 'multiple')"
+                                aria-label="选项 ${i + 1}: ${opt}">
+                            <input type="checkbox" style="margin-right: 8px; pointer-events: none;"> ${opt}
+                        </button>
+                    `).join('');
+                } else if (q.type === 'judge') {
+                    optionsHTML = `
+                        <button class="quiz-option" 
+                                data-question="${index}" 
+                                data-answer="true"
+                                onclick="selectOption(${index}, true, 'judge')"
+                                aria-label="正确">
+                            ✓ 正确
+                        </button>
+                        <button class="quiz-option" 
+                                data-question="${index}" 
+                                data-answer="false"
+                                onclick="selectOption(${index}, false, 'judge')"
+                                aria-label="错误">
+                            ✗ 错误
+                        </button>
+                    `;
+                }
+                
+                qDiv.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                    </div>
+                    <div class="quiz-options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="quiz-feedback" id="feedback-${index}" role="alert" aria-live="polite"></div>
+                `;
+                
+                container.appendChild(qDiv);
+            });
+        }
+
+        function selectOption(qIndex, answer, type) {
+            if (type === 'single' || type === 'judge') {
+                // Clear previous selection
+                const options = document.querySelectorAll(`[data-question="${qIndex}"]`);
+                options.forEach(opt => opt.classList.remove('selected'));
+                
+                // Mark new selection
+                event.currentTarget.classList.add('selected');
+                userAnswers[qIndex] = answer;
+            } else if (type === 'multiple') {
+                event.currentTarget.classList.toggle('selected');
+                const checkbox = event.currentTarget.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+                
+                // Collect all selected
+                if (!userAnswers[qIndex]) userAnswers[qIndex] = [];
+                const idx = userAnswers[qIndex].indexOf(answer);
+                if (idx > -1) {
+                    userAnswers[qIndex].splice(idx, 1);
+                } else {
+                    userAnswers[qIndex].push(answer);
+                }
+            }
+            
+            console.log('用户答案更新:', userAnswers);
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            
+            quizData.forEach((q, index) => {
+                const userAns = userAnswers[index];
+                const feedback = document.getElementById(`feedback-${index}`);
+                let correct = false;
+                
+                if (q.type === 'single') {
+                    correct = userAns === q.answer;
+                } else if (q.type === 'judge') {
+                    correct = userAns === q.answer;
+                } else if (q.type === 'multiple') {
+                    if (Array.isArray(userAns) && Array.isArray(q.answer)) {
+                        const sorted1 = [...userAns].sort();
+                        const sorted2 = [...q.answer].sort();
+                        correct = JSON.stringify(sorted1) === JSON.stringify(sorted2);
+                    }
+                }
+                
+                if (correct) {
+                    score++;
+                    feedback.className = 'quiz-feedback correct show';
+                    feedback.innerHTML = `
+                        <strong>✓ 正确！</strong><br>
+                        ${q.explanation}<br>
+                        <em style="font-size: 0.85rem;">💡 回顾：${q.reference}</em>
+                    `;
+                    
+                    // Mark options
+                    const options = document.querySelectorAll(`[data-question="${index}"]`);
+                    options.forEach(opt => {
+                        if (q.type === 'single' && parseInt(opt.dataset.answer) === q.answer) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                } else {
+                    feedback.className = 'quiz-feedback incorrect show';
+                    feedback.innerHTML = `
+                        <strong>✗ 错误</strong><br>
+                        ${q.explanation}<br>
+                        <em style="font-size: 0.85rem;">💡 回顾：${q.reference}</em>
+                    `;
+                    
+                    const options = document.querySelectorAll(`[data-question="${index}"]`);
+                    options.forEach(opt => {
+                        if (opt.classList.contains('selected')) {
+                            opt.classList.add('incorrect');
+                        }
+                        if (q.type === 'single' && parseInt(opt.dataset.answer) === q.answer) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+            });
+            
+            // Show results
+            const results = document.getElementById('quizResults');
+            const scoreDisplay = document.getElementById('quizScore');
+            const feedbackText = document.getElementById('quizFeedback');
+            
+            scoreDisplay.textContent = `${score}/${quizData.length}`;
+            
+            if (score === quizData.length) {
+                feedbackText.textContent = '🎉 完美！你已经全面掌握了能量守恒与守恒定律的核心概念！';
+            } else if (score >= quizData.length * 0.6) {
+                feedbackText.textContent = '👍 不错！建议回顾错题对应的模块，巩固理解。';
+            } else {
+                feedbackText.textContent = '💪 继续努力！建议重新学习相关章节后再次尝试。';
+            }
+            
+            results.classList.add('show');
+            results.scrollIntoView({ behavior: 'smooth' });
+            
+            document.getElementById('quizSubmit').disabled = true;
+            
+            console.log('测验提交:', { score, total: quizData.length, userAnswers });
+            announceToScreenReader(`测验完成，得分${score}分，满分${quizData.length}分`);
+        }
+
+        function retryQuiz() {
+            userAnswers = {};
+            
+            // Clear all selections and feedback
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+                const checkbox = opt.querySelector('input[type="checkbox"]');
+                if (checkbox) checkbox.checked = false;
+            });
+            
+            document.querySelectorAll('.quiz-feedback').forEach(fb => {
+                fb.classList.remove('show');
+            });
+            
+            document.getElementById('quizResults').classList.remove('show');
+            document.getElementById('quizSubmit').disabled = false;
+            
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            
+            console.log('测验重置');
+            announceToScreenReader('测验已重置，请重新作答');
+        }
+
+        // ========== 8. 工具函数 ==========
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function announceToScreenReader(message) {
+            const liveRegion = document.getElementById('liveRegion');
+            liveRegion.textContent = message;
+            setTimeout(() => {
+                liveRegion.textContent = '';
+            }, 1000);
+        }
+
+        function downloadPage() {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'conservation_history_and_family.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            announceToScreenReader('页面下载已开始');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+
+    <!-- 
+    ==============================================
+    TODO 扩展建议：
+    ==============================================
+    1. 加入弹簧能（Es = 0.5*k*x²）与可视化
+       - 在练习区增加简谐振动场景
+       - 显示弹性势能与动能的周期转换
+    
+    2. 增加"相对论能量"进阶页
+       - 介绍质能等价的深入案例（核裂变、对撞机）
+       - 可视化质量-能量转换比例
+    
+    3. 增加"规范对称性—电荷守恒"更系统的演示
+       - U(1)规范对称与电磁场
+       - 量子电动力学简介
+    
+    4. 小练习支持数据导出（CSV）
+       - 记录用户调节参数与能量值的历史
+       - 提供下载按钮导出实验数据
+    
+    5. 为每个时间轴节点添加参考文献占位
+       - 链接到原始论文或传记资源
+       - 提供延伸阅读建议
+    
+    6. 引入可选多语言（中/英）开关
+       - 保持无外链原则
+       - 内置中英文数据集
+       - 动态切换界面语言
+    ==============================================
+    -->
+</body>
+</html>
